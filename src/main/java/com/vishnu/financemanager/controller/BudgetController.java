@@ -18,18 +18,18 @@ public class BudgetController {
 
     private final BudgetService service;
 
-    @GetMapping
+    @GetMapping 
     public List<BudgetResponse> getAll(@RequestParam(defaultValue = "") String month, Principal principal) {
         return service.getAll(month, principal);
     }
 
-    @PostMapping
+    @PostMapping 
     @ResponseStatus(HttpStatus.CREATED)
     public BudgetResponse create(@Valid @RequestBody BudgetRequest request, Principal principal) {
         return service.create(request, principal);
     }
 
-    @PutMapping("/{id}")
+    @PutMapping("/{id}") 
     public BudgetResponse update(@PathVariable Long id, @Valid @RequestBody BudgetRequest request, Principal principal) {
         return service.update(id, request, principal);
     }

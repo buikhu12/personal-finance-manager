@@ -103,17 +103,16 @@ public class BudgetService {
         }
         return spending;
     }
-
     private BudgetResponse toResponse(Budget budget, Map<Long, BigDecimal> spending) {
         BigDecimal spent = spending.getOrDefault(budget.getCategory().getId(), BigDecimal.ZERO);
         return toBudgetResponse(budget, spent);
     }
-
+    
     public static BudgetResponse toBudgetResponse(Budget budget, BigDecimal spent) {
         Category category = budget.getCategory();
         BigDecimal limit = budget.getLimitAmount();
         BigDecimal percentage = limit.compareTo(BigDecimal.ZERO) > 0
-                ? spent.movePointRight(2).divide(limit, 1, RoundingMode.DOWN)
+                ? spent.movePointRight(2).divide(limit, 1, RoundingMode.DOWN) 
                 : BigDecimal.ZERO;
         return new BudgetResponse(budget.getId(), category.getId(), category.getName(),
                 YearMonth.from(budget.getMonthStart()).toString(), limit, spent, limit.subtract(spent),

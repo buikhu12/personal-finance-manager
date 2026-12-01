@@ -57,7 +57,7 @@ public class AiService {
     private String geminiApiKey;
 
     // Tên model Gemini muốn sử dụng
-    @Value("${ai.gemini.model:gemini-1.5-flash}")
+    @Value("${ai.gemini.model:gemini-3.8-flash}")
     private String geminiModel;
 
     /**
@@ -364,13 +364,13 @@ public class AiService {
             String jsonPayload = objectMapper.writeValueAsString(requestBody);
 
             HttpClient client = HttpClient.newBuilder()
-                    .connectTimeout(Duration.ofSeconds(5))
+                    .connectTimeout(Duration.ofSeconds(10))
                     .build();
 
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create(endpoint))
                     .header("Content-Type", "application/json")
-                    .timeout(Duration.ofSeconds(10))
+                    .timeout(Duration.ofSeconds(30))
                     .POST(HttpRequest.BodyPublishers.ofString(jsonPayload))
                     .build();
 
